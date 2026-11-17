@@ -1,3 +1,11 @@
+function openProposal(date) {
+    const form = document.getElementById('proposalForm');
+    if (date) form.elements.event_date.value = date;
+    form.hidden = false;
+    form.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
+    form.elements.title.focus({preventScroll: true});
+}
+
 function restoreProposal() {
     const form = document.getElementById('proposalForm');
     form.elements.description.value = form.elements.original_text.value;

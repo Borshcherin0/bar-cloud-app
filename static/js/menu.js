@@ -160,10 +160,18 @@ async function loadEvents() {
 function renderCalendar() {
     const container = document.getElementById('eventsContainer');
 
+    const proposalForm = document.getElementById('proposalForm');
+    if (proposalForm) proposalForm.remove();
     container.innerHTML = `
         <div class="category-title">События</div>
+        <div id="proposalFormHost"></div>
         <div class="events-layout">
             <div class="upcoming-events" id="upcomingEvents">
+                <button type="button" class="proposal-invite" aria-controls="proposalForm" onclick="openProposal()">
+                    <span class="proposal-invite-icon" aria-hidden="true">＋</span>
+                    <span>Предложить событие</span>
+                    <span class="proposal-invite-arrow" aria-hidden="true">↗</span>
+                </button>
                 <div class="category-subtitle">Ближайшие</div>
                 <div id="upcomingList"></div>
             </div>
@@ -175,6 +183,7 @@ function renderCalendar() {
         </div>
     `;
 
+    if (proposalForm) document.getElementById('proposalFormHost').append(proposalForm);
     renderCalendarGrid();
 }
 
@@ -203,11 +212,12 @@ function renderCalendarGrid() {
         const isToday = d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
 
         calendarHTML += `
-            <div class="cal-day ${hasEvent ? 'has-event' : ''} ${isToday ? 'today' : ''}"
-                 ${hasEvent ? `onclick="showDayEvents('${dateStr}')"` : ''}>
+            <button type="button" class="cal-day ${hasEvent ? 'has-event' : 'cal-day-propose'} ${isToday ? 'today' : ''}"
+                 aria-label="${hasEvent ? 'События' : 'Предложить событие'} на ${dateStr}"
+                 onclick="${hasEvent ? 'showDayEvents' : 'openProposal'}('${dateStr}')">
                 <span class="cal-num">${d}</span>
-                ${hasEvent ? '<span class="cal-dot"></span>' : ''}
-            </div>
+                ${hasEvent ? '<span class="cal-dot"></span>' : '<span class="cal-add" aria-hidden="true">+</span>'}
+            </button>
         `;
     }
 

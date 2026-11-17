@@ -291,7 +291,7 @@ body::before {
 
 /* Guest event proposals share the calendar's glass surfaces and neon accents. */
 .proposal-section { padding-bottom: 0; }
-.proposal-toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+
 .proposal-card {
     max-width: 760px; margin: 0 auto 24px; padding: 28px;
     background: var(--glass-bg-card); border: 1px solid var(--glass-border-strong);
@@ -330,7 +330,24 @@ body::before {
 .proposal-status:not(:empty) { margin-top: 16px; }
 @media (max-width: 600px) {
     .proposal-card { padding: 20px 16px; border-radius: 16px; }
-    .proposal-toolbar .proposal-button { width: 100%; }
     .proposal-actions .proposal-button { flex: 1 1 100%; }
     .proposal-schedule { gap: 10px; }
 }
+
+.proposal-invite {
+    display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px;
+    margin-bottom: 24px; border: 1px solid rgba(255,45,117,.22); border-radius: 16px;
+    background: linear-gradient(120deg, rgba(255,45,117,.12), var(--glass-bg-card) 75%);
+    backdrop-filter: var(--glass-blur); color: var(--text); font: inherit; font-size: 14px;
+    text-align: left; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.proposal-invite:hover { border-color: var(--neon-pink); background-color: rgba(255,45,117,.08); }
+.proposal-invite-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 12px; background: rgba(255,45,117,.1); color: var(--neon-pink); font-size: 24px; }
+.proposal-invite-arrow { margin-left: auto; color: var(--neon-pink); font-size: 22px; }
+.proposal-invite:focus-visible, button.cal-day:focus-visible { outline: 2px solid var(--neon-pink); outline-offset: 3px; }
+button.cal-day { background: transparent; color: inherit; font-family: inherit; cursor: pointer; }
+button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink); }
+.cal-day-propose:hover { background: rgba(255,45,117,.08); color: var(--neon-pink); }
+.cal-add { position: absolute; bottom: 2px; font-size: 10px; opacity: 0; color: var(--neon-pink); }
+.cal-day-propose:hover .cal-add, .cal-day-propose:focus-visible .cal-add { opacity: 1; }
+.proposal-card { scroll-margin-top: 24px; }
