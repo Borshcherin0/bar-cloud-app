@@ -6,6 +6,7 @@ async function loadEventsAdmin() {
         allEvents = await api('GET', '/api/events?limit=50');
         renderEventsAdmin();
         await loadProposalsAdmin();
+        await loadSantaAdmin();
     } catch (e) {
         console.error('Ошибка загрузки событий:', e);
     }

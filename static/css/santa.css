@@ -1,0 +1,16 @@
+.santa-card { max-width: 720px; margin: 0 auto 24px; padding: 28px; border: 1px solid var(--glass-border-strong); border-radius: 20px; background: var(--glass-bg-card); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+.santa-heading { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; }
+.santa-heading h3 { font-size: 22px; margin-bottom: 6px; }
+.santa-heading p, .santa-meta { color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
+.santa-gift { display: grid; place-items: center; width: 64px; height: 64px; flex-shrink: 0; font-size: 32px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,45,117,.15), rgba(184,41,234,.12)); border: 1px solid rgba(255,45,117,.2); }
+.santa-form label { display: block; color: var(--text-secondary); font-size: 13px; margin: 18px 0; }
+.santa-form input, .santa-form textarea, .santa-code { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid var(--glass-border-strong); color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; }
+.santa-form textarea { resize: vertical; }
+.santa-form input:focus, .santa-form textarea:focus, .santa-code:focus { outline: 2px solid var(--neon-pink); outline-offset: 2px; }
+.santa-restore { margin: 24px 0; color: var(--text-secondary); font-size: 13px; }
+.santa-restore summary { cursor: pointer; padding: 8px 0; }
+.santa-reveal { margin: 24px 0; padding: 20px; border: 1px solid rgba(255,45,117,.2); border-radius: 16px; background: rgba(255,45,117,.05); }
+.santa-reveal h3 { color: var(--neon-pink); margin: 10px 0; overflow-wrap: anywhere; }
+.santa-wish { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.santa-status { overflow-wrap: anywhere; font-size: 13px; line-height: 1.7; margin-top: 16px; }
+@media (max-width: 600px) { .santa-card { padding: 20px 16px; } .santa-heading h3 { font-size: 18px; } .santa-gift { width: 48px; height: 48px; font-size: 24px; } .santa-card .proposal-button { width: 100%; } }
