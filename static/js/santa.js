@@ -1,3 +1,8 @@
+function santaBudget(value) {
+    const budget = String(value ?? '').trim();
+    return /^\d[\d \u00a0]*(?:[.,]\d+)?$/.test(budget) ? budget + ' ₽' : budget;
+}
+
 function santaCode(id) {
     try { return localStorage.getItem('monster-santa-' + id) || ''; }
     catch { return ''; }
@@ -22,7 +27,7 @@ async function loadSanta() {
         container.innerHTML = games.length ? games.map(game => `
             <section class="santa-card" data-santa-id="${game.id}">
                 <div class="santa-heading"><span class="santa-gift" aria-hidden="true">🎁</span>
-                    <div><h3>${esc(game.title)}</h3><p>${esc(game.budget)}</p></div></div>
+                    <div><h3>${esc(game.title)}</h3><p>Бюджет подарка: ${esc(santaBudget(game.budget))}</p></div></div>
                 <p class="santa-meta">${game.participants} участников · ${game.status === 'open' ? 'Регистрация открыта' : 'Жеребьёвка проведена'}</p>
                 <div class="santa-account"></div>
                 <p class="santa-status" role="status"></p>
@@ -125,7 +130,7 @@ async function loadSantaAdmin() {
     try {
         const games = await santaRequest();
         container.innerHTML = games.map(g => `<div class="card"><h4>${esc(g.title)}</h4>
-            <p>${esc(g.budget)} · Участников: ${g.participants}</p>
+            <p>Бюджет подарка: ${esc(santaBudget(g.budget))} · Участников: ${g.participants}</p>
             ${g.status === 'open' ? `<button class="btn btn-accent" type="button" ${g.participants < 3 ? 'disabled' : ''} onclick="drawSanta('${g.id}', this)">Провести жеребьёвку</button><p>Нужно минимум 3 участника. После жеребьёвки регистрация закроется.</p>` : '<p>Жеребьёвка проведена</p>'}</div>`).join('') || '<p>Игр пока нет</p>';
     } catch (error) { container.textContent = error.message; }
 }

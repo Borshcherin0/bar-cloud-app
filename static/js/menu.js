@@ -13,13 +13,29 @@ const CATEGORIES = {
 const guestTabs = [...document.querySelectorAll('#categoriesNav [data-tab]')];
 const guestTabKey = 'monster-bar-guest-tab';
 
-function showTab(tab) {
+function revealGuestTab(selected) {
+    const navigation = document.getElementById('categoriesNav');
+    const tabLeft = selected.getBoundingClientRect().left - navigation.getBoundingClientRect().left
+        + navigation.scrollLeft - navigation.clientLeft;
+    if (tabLeft < navigation.scrollLeft) {
+        navigation.scrollLeft = tabLeft;
+    } else if (tabLeft + selected.offsetWidth > navigation.scrollLeft + navigation.clientWidth) {
+        navigation.scrollLeft = tabLeft + selected.offsetWidth - navigation.clientWidth;
+    }
+}
+
+function showTab(tab, updateHash = true) {
     const selected = guestTabs.find(button => button.dataset.tab === tab) || guestTabs[0];
     const name = selected.dataset.tab;
+    revealGuestTab(selected);
+    if (updateHash && window.location.hash !== '#' + name) {
+        window.history.pushState(null, '', '#' + name);
+    }
     for (const button of guestTabs) {
         const active = button === selected;
         button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', String(active));
+        if (active) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
         document.getElementById('tab-' + button.dataset.tab).classList.toggle('active', active);
     }
     try {
@@ -505,5 +521,19 @@ try {
 } catch {
     // Fall back to the drinks menu.
 }
-guestTabs.forEach(button => button.addEventListener('click', () => showTab(button.dataset.tab)));
-showTab(savedTab);
+guestTabs.forEach(button => button.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    showTab(button.dataset.tab);
+}));
+window.addEventListener('hashchange', () => showTab(window.location.hash.slice(1), false));
+const initialTab = window.location.hash ? window.location.hash.slice(1) : savedTab;
+showTab(initialTab, false);
+const activeGuestTab = document.querySelector('#categoriesNav .active').dataset.tab;
+window.history.replaceState(null, '', '#' + activeGuestTab);
+
+function revealActiveGuestTab() {
+    revealGuestTab(document.querySelector('#categoriesNav .active'));
+}
+window.addEventListener('resize', revealActiveGuestTab);
+if (document.fonts) document.fonts.ready.then(revealActiveGuestTab);

@@ -1,4 +1,4 @@
-.santa-card { max-width: 720px; margin: 0 auto 24px; padding: 28px; border: 1px solid var(--glass-border-strong); border-radius: 20px; background: var(--glass-bg-card); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
+.santa-card { max-width: 720px; margin: 0 auto 24px; padding: 28px; border: 1px solid var(--glass-border-strong); border-radius: 20px; background: var(--glass-bg-card); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); }
 .santa-heading { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; }
 .santa-heading h3 { font-size: 22px; margin-bottom: 6px; }
 .santa-heading p, .santa-meta { color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
