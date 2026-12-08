@@ -286,16 +286,20 @@ body::before {
 .proposal-section { padding-bottom: 0; }
 
 .proposal-card {
-    max-width: 760px; margin: 0 auto 24px; padding: 28px;
+    width: 100%; max-width: 760px; min-width: 0;
+    margin: 0 auto 24px; padding: 28px;
     background: var(--glass-bg-card); border: 1px solid var(--glass-border-strong);
     border-radius: 20px; box-shadow: var(--glass-shadow);
     backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
 }
 .proposal-card[hidden] { display: none; }
-.proposal-card .category-subtitle { margin-bottom: 24px; }
+.proposal-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+.proposal-heading .category-subtitle { flex: 1; min-width: 0; margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.proposal-heading .proposal-close { flex: 0 0 44px; width: 44px; padding: 0; font-size: 26px; line-height: 1; }
+.proposal-heading h2:focus { outline: none; }
 .proposal-card label { display: block; margin: 18px 0; color: var(--text-secondary); font-size: 13px; line-height: 1.5; min-width: 0; }
 .proposal-card input, .proposal-card textarea {
-    display: block; width: 100%; min-width: 0; margin-top: 8px; padding: 12px 14px;
+    display: block; width: 100%; max-width: 100%; min-width: 0; margin-top: 8px; padding: 12px 14px;
     border: 1px solid var(--glass-border-strong); border-radius: 12px;
     background: rgba(0,0,0,.22); color: var(--text); font: inherit; font-size: 16px;
     line-height: 1.5; color-scheme: dark; transition: border-color .2s, box-shadow .2s;
@@ -324,7 +328,11 @@ body::before {
 @media (max-width: 600px) {
     .proposal-card { padding: 20px 16px; border-radius: 16px; }
     .proposal-actions .proposal-button { flex: 1 1 100%; }
-    .proposal-schedule { gap: 10px; }
+    .proposal-schedule { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .proposal-heading .category-subtitle { font-size: 18px; letter-spacing: 1px; }
+    .proposal-card input[type="date"], .proposal-card input[type="time"] {
+        -webkit-appearance: none; appearance: none; min-inline-size: 0;
+    }
 }
 
 .proposal-invite {
@@ -344,7 +352,7 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
 .cal-day-propose:hover { background: rgba(255,45,117,.08); color: var(--neon-pink); }
 .cal-add { position: absolute; bottom: 2px; font-size: 10px; opacity: 0; color: var(--neon-pink); }
 .cal-day-propose:hover .cal-add, .cal-day-propose:focus-visible .cal-add { opacity: 1; }
-.proposal-card { scroll-margin-top: 24px; }
+.proposal-card { scroll-margin-top: calc(100px + env(safe-area-inset-top, 0px)); }
 
 .categories-nav a.cat-btn { text-decoration: none; }
 
