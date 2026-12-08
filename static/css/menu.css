@@ -376,7 +376,8 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
         left: 0;
         right: 0;
         pointer-events: none;
-        z-index: 2;
+        /* Above the map (0, painted first), below page content (1). */
+        z-index: 0;
     }
     .safari-edge::after { height: 12px; background: #080614; }
     .safari-edge-top::after { top: -7px; }
