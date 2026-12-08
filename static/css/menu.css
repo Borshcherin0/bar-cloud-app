@@ -40,7 +40,7 @@ body {
 }
 
 /* ============ ФОН ============ */
-body::before {
+.bg-neon-signs::before {
     content: '';
     position: fixed;
     /* Keep the image size stable as Safari expands and collapses its toolbars. */
@@ -60,15 +60,15 @@ body::before {
 }
 
 @media (max-width: 768px) {
-    body::before {
+    .bg-neon-signs::before {
         background-image: url('/static/img/los-santos-map-mobile.jpg'),
                           linear-gradient(135deg, rgba(40,10,60,0.85) 0%, rgba(10,5,30,0.9) 30%, rgba(5,2,20,0.95) 60%, rgba(30,8,50,0.85) 100%),
                           radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.95) 100%);
     }
 }
 
-.bg-neon-signs { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; overflow: hidden; opacity: 0.45; }
-.bg-neon-signs .neon-pillar { position: absolute; bottom: -100px; width: 2px; border-radius: 2px; filter: blur(50px); animation: pillarGlow 5s ease-in-out infinite; }
+.bg-neon-signs { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-neon-signs .neon-pillar { opacity: 0.45; position: absolute; bottom: -100px; width: 2px; border-radius: 2px; filter: blur(50px); animation: pillarGlow 5s ease-in-out infinite; }
 .neon-pillar:nth-child(1) { left:3%; height:50%; background:var(--neon-purple); box-shadow:0 0 70px var(--neon-purple); }
 .neon-pillar:nth-child(2) { left:12%; height:65%; background:var(--neon-pink); box-shadow:0 0 60px var(--neon-pink); animation-delay:0.7s; }
 .neon-pillar:nth-child(3) { left:22%; height:40%; background:var(--neon-blue); box-shadow:0 0 80px var(--neon-blue); animation-delay:1.2s; width:3px; }
@@ -354,4 +354,20 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
     }
     .categories-nav::-webkit-scrollbar { display: none; }
     .categories-nav .cat-btn { flex: 0 0 auto; padding: 10px 12px; letter-spacing: 1px; min-height: 44px; }
+}
+
+/* Let Safari extend the document artwork underneath its translucent controls.
+   Compensate page scrolling without a viewport-fixed background layer. */
+@supports (animation-timeline: scroll(root block)) {
+    body { position: relative; }
+    .bg-neon-signs { position: absolute; overflow: clip; }
+    .bg-neon-signs::before {
+        position: absolute;
+        animation: guest-background-hold 1s linear both;
+        animation-timeline: scroll(root block);
+    }
+    @keyframes guest-background-hold {
+        from { transform: translateY(0) rotate(180deg); }
+        to { transform: translateY(var(--guest-scroll-range, 0px)) rotate(180deg); }
+    }
 }
