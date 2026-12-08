@@ -351,3 +351,5 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
 .cal-add { position: absolute; bottom: 2px; font-size: 10px; opacity: 0; color: var(--neon-pink); }
 .cal-day-propose:hover .cal-add, .cal-day-propose:focus-visible .cal-add { opacity: 1; }
 .proposal-card { scroll-margin-top: 24px; }
+
+.categories-nav a.cat-btn { text-decoration: none; }

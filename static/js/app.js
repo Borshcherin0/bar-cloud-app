@@ -129,7 +129,14 @@ async function checkReminders(manual = false) {
     initEvents();
     checkServer();
     await loadActiveSession();
-    refreshAll();
+    await refreshAll();
+    let savedPanel;
+    try {
+        savedPanel = localStorage.getItem(adminPanelKey);
+    } catch {
+        // Use the default panel when browser storage is blocked.
+    }
+    await switchPanel(savedPanel);
     document.getElementById('btnCheckReminders').addEventListener('click', () => checkReminders(true));
     checkReminders();
     setInterval(() => checkReminders(), 30000);

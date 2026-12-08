@@ -29,7 +29,17 @@ async function checkServer() {
     }
 }
 
+const adminPanelKey = 'monster-bar-admin-panel';
+
 async function switchPanel(name) {
+    const buttons = [...document.querySelectorAll('.nav-btn')];
+    const selected = buttons.find(button => button.dataset.panel === name) || buttons[0];
+    name = selected.dataset.panel;
+    try {
+        localStorage.setItem(adminPanelKey, name);
+    } catch {
+        // Navigation remains available when browser storage is blocked.
+    }
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.querySelector(`[data-panel="${name}"]`)?.classList.add('active');
