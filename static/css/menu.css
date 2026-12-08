@@ -331,7 +331,8 @@ body::before {
     display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px;
     margin-bottom: 24px; border: 1px solid rgba(255,45,117,.22); border-radius: 16px;
     background: linear-gradient(120deg, rgba(255,45,117,.12), var(--glass-bg-card) 75%);
-    backdrop-filter: var(--glass-blur); color: var(--text); font: inherit; font-size: 14px;
+    backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    color: var(--text); font: inherit; font-size: 14px;
     text-align: left; cursor: pointer; transition: border-color .2s, background .2s;
 }
 .proposal-invite:hover { border-color: var(--neon-pink); background-color: rgba(255,45,117,.08); }
@@ -359,11 +360,6 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
 /* Keep the mobile page idle when no interaction is happening. */
 @media (max-width: 768px) {
     .bg-neon-signs { display: none; }
-    :root {
-        --glass-blur: none;
-        --glass-bg: rgba(15, 15, 25, .92);
-        --glass-bg-card: rgba(20, 20, 35, .9);
-    }
     .neon-sign .sign-icon { animation: none; }
 }
 
