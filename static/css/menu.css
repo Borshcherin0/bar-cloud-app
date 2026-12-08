@@ -366,3 +366,32 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
     }
     .neon-sign .sign-icon { animation: none; }
 }
+
+/* Safari extends solid edge colors behind its controls. Fade the artwork into
+   the same color to avoid a hard seam, without scroll handlers or animation. */
+@media (max-width: 768px) {
+    .safari-edge::before, .safari-edge::after {
+        content: '';
+        position: fixed;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+        z-index: 2;
+    }
+    .safari-edge::after { height: 12px; background: #080614; }
+    .safari-edge-top::after { top: -7px; }
+    .safari-edge-bottom::after { bottom: -7px; }
+    .safari-edge::before { height: 64px; }
+    .safari-edge-top::before {
+        top: 5px;
+        background: linear-gradient(to bottom, #080614, transparent);
+    }
+    .safari-edge-bottom::before {
+        bottom: 5px;
+        background: linear-gradient(to top, #080614, transparent);
+    }
+    body {
+        background-color: #080614;
+        padding-bottom: max(64px, env(safe-area-inset-bottom, 0px));
+    }
+}
