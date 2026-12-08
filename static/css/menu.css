@@ -388,8 +388,13 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
         background: linear-gradient(to bottom, #080614, transparent);
     }
     .safari-edge-bottom::before {
-        bottom: 5px;
-        background: linear-gradient(to top, #080614, transparent);
+        /* Anchor the fade to the stable small viewport, not Safari's moving
+           bottom edge. The solid tail covers the entire toolbar travel. */
+        top: calc(100vh - 64px);
+        height: 128px;
+        top: calc(100svh - 64px);
+        height: calc(100lvh - 100svh + 128px);
+        background: linear-gradient(to bottom, transparent, #080614 64px, #080614);
     }
     body {
         background-color: #080614;
