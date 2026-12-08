@@ -23,14 +23,18 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { background: #080614; }
+html { background: #080614; overscroll-behavior-y: none; }
 
 body {
     font-family: 'Science Gothic', -apple-system, sans-serif;
     background: transparent;
     color: var(--text);
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
@@ -39,15 +43,15 @@ body {
 body::before {
     content: '';
     position: fixed;
-    top: -1px;
+    /* Keep the image size stable as Safari expands and collapses its toolbars. */
+    top: calc(-1px - env(safe-area-inset-top, 0px));
     left: -1px;
-    right: -1px;
-    bottom: -1px;
-    width: calc(100vw + 2px);
-    height: calc(100vh + 2px);
-    height: calc(100dvh + 2px);
+    width: calc(100% + 2px);
+    height: calc(100vh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 2px);
+    height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 2px);
+    pointer-events: none;
     background: 
-        url('/static/img/los-santos-map.webp') center/cover no-repeat fixed,
+        url('/static/img/los-santos-map.webp') center/cover no-repeat,
         linear-gradient(135deg, rgba(40,10,60,0.85) 0%, rgba(10,5,30,0.9) 30%, rgba(5,2,20,0.95) 60%, rgba(30,8,50,0.85) 100%),
         radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.95) 100%);
     background-blend-mode: overlay, normal;
@@ -57,17 +61,6 @@ body::before {
 
 @media (max-width: 768px) {
     body::before {
-        top: -20px;
-        left: -20px;
-        right: -20px;
-        bottom: -20px;
-        width: auto;
-        height: auto;
-        background-attachment: scroll;
-        background-size: cover;
-        background-position: center;
-        transform: rotate(180deg);
-        z-index: 0;
         background-image: url('/static/img/los-santos-map-mobile.jpg'),
                           linear-gradient(135deg, rgba(40,10,60,0.85) 0%, rgba(10,5,30,0.9) 30%, rgba(5,2,20,0.95) 60%, rgba(30,8,50,0.85) 100%),
                           radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.95) 100%);
@@ -121,7 +114,7 @@ body::before {
 @keyframes neonFlicker { 0%,19%,21%,23%,25%,54%,56%,100% { text-shadow: 0 0 4px rgba(255,255,255,0.7), 0 0 8px rgba(255,45,117,0.5), 0 0 16px rgba(255,45,117,0.25), 0 0 30px rgba(184,41,234,0.15); } 20%,24%,55% { text-shadow: 0 0 2px rgba(255,255,255,0.5), 0 0 5px rgba(255,45,117,0.3), 0 0 10px rgba(255,45,117,0.15); } }
 
 /* ============ НАВИГАЦИЯ ============ */
-.nav-container { position: sticky; top: 12px; z-index: 100; padding: 0 20px; margin-bottom: 28px; }
+.nav-container { position: sticky; top: max(12px, env(safe-area-inset-top, 0px)); z-index: 100; padding: 0 20px; margin-bottom: 28px; }
 .categories-nav { display: flex; justify-content: center; gap: 6px; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: 16px; padding: 5px; width: fit-content; max-width: 100%; margin: 0 auto; flex-wrap: wrap; box-shadow: var(--glass-shadow); }
 .cat-btn { white-space: nowrap; padding: 8px 24px; border: 1px solid transparent; background: transparent; color: var(--text-secondary); border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 500; letter-spacing: 2px; transition: all 0.3s ease; }
 .cat-btn.active { background: rgba(255,45,117,0.12); color: var(--neon-pink); border-color: rgba(255,45,117,0.2); box-shadow: 0 0 12px rgba(255,45,117,0.1); }
