@@ -353,3 +353,12 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
 .proposal-card { scroll-margin-top: 24px; }
 
 .categories-nav a.cat-btn { text-decoration: none; }
+
+@media (max-width: 768px) {
+    .categories-nav {
+        flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+        overscroll-behavior-x: contain; scrollbar-width: none;
+    }
+    .categories-nav::-webkit-scrollbar { display: none; }
+    .categories-nav .cat-btn { flex: 0 0 auto; padding: 10px 12px; letter-spacing: 1px; min-height: 44px; }
+}
