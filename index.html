@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#000000">
     <title>Барный учёт Pro ☁️</title>
-    <link rel="stylesheet" href="/static/css/style.css?v=5">
+    <link rel="stylesheet" href="/static/css/style.css?v=6">
     <link rel="stylesheet" href="/static/css/leaderboards.css?v=8">
 </head>
 <body>
@@ -235,7 +235,18 @@
     
     <button class="btn btn-accent" onclick="addEvent()" style="width:100%;">➕ Создать</button>
 </div>
-    <div id="eventsListAdmin"></div>
+    <div class="card">
+    <h3>🎁 Тайный Санта</h3>
+    <form onsubmit="createSanta(event)">
+        <div class="row"><input name="title" placeholder="Название игры" aria-label="Название игры" required maxlength="150"></div>
+        <div class="row"><input name="budget" placeholder="Бюджет подарка, например до 1500 ₽" aria-label="Бюджет подарка" required maxlength="200"></div>
+        <button class="btn btn-accent" type="submit">Открыть регистрацию</button>
+        <button class="btn btn-outline" type="button" onclick="loadSantaAdmin()">Обновить</button>
+    </form>
+    </div>
+    <div id="santaAdmin"></div>
+    <div id="proposalsAdmin"></div>
+                <div id="eventsListAdmin"></div>
 </div>
 
 
@@ -326,7 +337,8 @@
     <script src="/static/js/telegram.js"></script>
     <script src="/static/js/ingredients.js"></script>
     <script src="/static/js/inventory.js"></script>
-    <script src="/static/js/events.js?v=2"></script>
+    <script src="/static/js/santa.js?v=1"></script>
+    <script src="/static/js/events.js?v=3"></script>
     
     
 </body>

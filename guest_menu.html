@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monster Bar 🍸</title>
-    <link rel="stylesheet" href="/static/css/menu.css?v=2">
+    <link rel="stylesheet" href="/static/css/menu.css?v=4">
     <link rel="stylesheet" href="/static/css/leaderboards.css?v=7">
+<link rel="stylesheet" href="/static/css/santa.css?v=1">
 </head>
 <body>
 
@@ -39,10 +40,9 @@
     <button class="cat-btn active" data-tab="menu">🍸 Меню</button>
     <button class="cat-btn" data-tab="events">📅 События</button>
     <button class="cat-btn" data-tab="leaderboards"><span aria-hidden="true">🏆</span> Турниры</button>
+    <button class="cat-btn" data-tab="santa">🎁 Тайный Санта</button>
 </div>
 </div>
-
-    
 
 <!-- Меню -->
 <div class="tab-content active" id="tab-menu">
@@ -53,6 +53,29 @@
 
 <!-- События -->
 <div class="tab-content" id="tab-events">
+    <div class="menu-container proposal-section">
+        <form id="proposalForm" class="proposal-card" hidden onsubmit="submitProposal(event)">
+            <h2 class="category-subtitle">Предложить событие</h2>
+            <label>Название<input name="title" required maxlength="200"></label>
+            <label>Исходный текст<textarea name="original_text" required maxlength="4000" rows="5"></textarea></label>
+            <div class="proposal-actions">
+                <button class="proposal-button" type="button" onclick="styleProposal()">Оформить в стиле Monster Bar</button>
+                <button class="proposal-button proposal-button-quiet" type="button" onclick="restoreProposal()">Оставить оригинал</button>
+            </div>
+            <label>Текст для публикации<textarea name="description" required maxlength="5000" rows="5"></textarea></label>
+            <div class="proposal-schedule">
+            <label>Дата<input name="event_date" type="date" required></label>
+            <label>Время (Москва)<input name="event_time" type="time" required value="20:00"></label>
+            </div>
+            <label>Место<input name="location" required maxlength="300" value="Monster Bar"></label>
+            <p class="proposal-note">Событие появится в календаре после одобрения администратором.</p>
+            <div class="proposal-actions proposal-submit">
+            <button class="proposal-button proposal-button-primary" type="submit">Отправить на модерацию</button>
+            <button class="proposal-button proposal-button-quiet" type="button" onclick="document.getElementById('proposalForm').hidden = true">Закрыть</button>
+            </div>
+            <p class="proposal-status" id="proposalStatus" role="status"></p>
+        </form>
+    </div>
     <div class="menu-container" id="eventsContainer">
         <div class="menu-loading">Загрузка событий...</div>
     </div>
@@ -67,6 +90,7 @@
         </div>
     </div>
 
+<div class="tab-content" id="tab-santa"><div class="menu-container"><h2 class="category-title">Тайный Санта</h2><div id="santaGames" aria-live="polite"></div></div></div>
     <!-- Футер -->
     <div class="footer">
         <p class="neon-text-small">🦇 Monster Bar</p>
@@ -74,6 +98,8 @@
     </div>
 
     <script src="/static/js/leaderboards.js?v=11"></script>
-    <script src="/static/js/menu.js?v=5"></script>
+    <script src="/static/js/santa.js?v=1"></script>
+    <script src="/static/js/menu.js?v=7"></script>
+<script src="/static/js/event-proposals.js?v=2"></script>
 </body>
 </html>
