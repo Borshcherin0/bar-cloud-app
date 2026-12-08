@@ -40,34 +40,34 @@ body {
 }
 
 /* ============ ФОН ============ */
-.bg-neon-signs::before {
+body::before {
     content: '';
     position: fixed;
     /* Keep the image size stable as Safari expands and collapses its toolbars. */
-    top: calc(-1px - env(safe-area-inset-top, 0px));
+    top: -64px;
     left: -1px;
     width: calc(100% + 2px);
-    height: calc(100vh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 2px);
-    height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 2px);
+    height: calc(100vh + 128px);
+    height: calc(100lvh + 128px);
     pointer-events: none;
     background: 
         url('/static/img/los-santos-map.webp') center/cover no-repeat,
         linear-gradient(135deg, rgba(40,10,60,0.85) 0%, rgba(10,5,30,0.9) 30%, rgba(5,2,20,0.95) 60%, rgba(30,8,50,0.85) 100%),
         radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.95) 100%);
     background-blend-mode: overlay, normal;
-    transform: rotate(180deg);
+    transform: translateZ(0) rotate(180deg);
     z-index: 0;
 }
 
 @media (max-width: 768px) {
-    .bg-neon-signs::before {
+    body::before {
         background-image: url('/static/img/los-santos-map-mobile.jpg'),
                           linear-gradient(135deg, rgba(40,10,60,0.85) 0%, rgba(10,5,30,0.9) 30%, rgba(5,2,20,0.95) 60%, rgba(30,8,50,0.85) 100%),
                           radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,0.95) 100%);
     }
 }
 
-.bg-neon-signs { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-neon-signs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .bg-neon-signs .neon-pillar { opacity: 0.45; position: absolute; bottom: -100px; width: 2px; border-radius: 2px; filter: blur(50px); animation: pillarGlow 5s ease-in-out infinite; }
 .neon-pillar:nth-child(1) { left:3%; height:50%; background:var(--neon-purple); box-shadow:0 0 70px var(--neon-purple); }
 .neon-pillar:nth-child(2) { left:12%; height:65%; background:var(--neon-pink); box-shadow:0 0 60px var(--neon-pink); animation-delay:0.7s; }
@@ -356,18 +356,13 @@ button.cal-day.today { background: rgba(255,45,117,.12); color: var(--neon-pink)
     .categories-nav .cat-btn { flex: 0 0 auto; padding: 10px 12px; letter-spacing: 1px; min-height: 44px; }
 }
 
-/* Let Safari extend the document artwork underneath its translucent controls.
-   Compensate page scrolling without a viewport-fixed background layer. */
-@supports (animation-timeline: scroll(root block)) {
-    body { position: relative; }
-    .bg-neon-signs { position: absolute; overflow: clip; }
-    .bg-neon-signs::before {
-        position: absolute;
-        animation: guest-background-hold 1s linear both;
-        animation-timeline: scroll(root block);
+/* Keep the mobile page idle when no interaction is happening. */
+@media (max-width: 768px) {
+    .bg-neon-signs { display: none; }
+    :root {
+        --glass-blur: none;
+        --glass-bg: rgba(15, 15, 25, .92);
+        --glass-bg-card: rgba(20, 20, 35, .9);
     }
-    @keyframes guest-background-hold {
-        from { transform: translateY(0) rotate(180deg); }
-        to { transform: translateY(var(--guest-scroll-range, 0px)) rotate(180deg); }
-    }
+    .neon-sign .sign-icon { animation: none; }
 }
