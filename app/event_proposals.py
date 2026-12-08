@@ -48,8 +48,10 @@ def propose(data: Proposal):
 @router.get("")
 def list_proposals():
     with get_db() as conn:
-        return conn.execute("SELECT * FROM event_proposals WHERE status = 'pending' ORDER BY created_at",
-                            row_factory=dict_row).fetchall()
+        cur = conn.cursor(row_factory=dict_row)
+        return cur.execute(
+            "SELECT * FROM event_proposals WHERE status = 'pending' ORDER BY created_at"
+        ).fetchall()
 
 
 @router.post("/{proposal_id}/{decision}")
@@ -57,8 +59,10 @@ def moderate(proposal_id: str, decision: str):
     if decision not in ("approve", "reject"):
         raise HTTPException(422, "Неизвестное действие")
     with get_db() as conn:
-        proposal = conn.execute("SELECT * FROM event_proposals WHERE id = %s FOR UPDATE",
-                                (proposal_id,), row_factory=dict_row).fetchone()
+        cur = conn.cursor(row_factory=dict_row)
+        proposal = cur.execute(
+            "SELECT * FROM event_proposals WHERE id = %s FOR UPDATE", (proposal_id,)
+        ).fetchone()
         if not proposal:
             raise HTTPException(404, "Предложение не найдено")
         if proposal["status"] != "pending":
