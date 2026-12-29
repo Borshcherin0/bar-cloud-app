@@ -1,5 +1,15 @@
 // ============ ИНВЕНТАРИЗАЦИЯ ============
 let inventoryData = [];
+const busyStockRows = new Set();
+
+function setStockRowBusy(stockId, busy) {
+    if (busy) busyStockRows.add(stockId);
+    else busyStockRows.delete(stockId);
+    const row = document.getElementById('stockRow_' + stockId);
+    row?.querySelectorAll('input, button').forEach(control => {
+        control.disabled = busy || control.dataset.invalidPackage === 'true';
+    });
+}
 
 async function loadInventory() {
     try {
@@ -39,8 +49,12 @@ function renderInventory() {
             <h3>${cat.name} (${cat.items.length})</h3>`;
         
         cat.items.forEach(item => {
+            const validPackage = Number.isFinite(Number(item.package_volume)) && Number(item.package_volume) > 0;
+            const addLabel = validPackage
+                ? `Добавить 1 упаковку: ${item.package_volume} ${item.unit}`
+                : 'Укажи объём упаковки в ингредиентах';
             html += `
-                <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px;">
+                <div class="list-item" id="stockRow_${item.stock_id}" style="flex-direction:column;align-items:stretch;gap:8px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
                         <span>
                             🧴 ${esc(item.name)}
@@ -48,13 +62,18 @@ function renderInventory() {
                         </span>
                     </div>
                     
-                    <div style="display:flex;gap:8px;align-items:center;">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                         ${!item.is_unlimited ? `
                         <input type="number" id="stock_${item.stock_id}" 
                                value="${item.stock_volume}" min="0" step="0.1"
                                style="width:120px;" 
                                onchange="updateStock('${item.stock_id}', '${item.ingredient_id}', parseFloat(this.value), false)">
                         <span style="font-size:12px;color:var(--muted);">${item.unit}</span>
+                        <button class="btn btn-accent btn-sm" type="button"
+                                style="width:auto;min-width:44px;min-height:44px;flex-shrink:0;"
+                                data-invalid-package="${!validPackage}" ${validPackage ? '' : 'disabled'}
+                                title="${esc(addLabel)}" aria-label="${esc(addLabel + ' — ' + item.name)}"
+                                onclick="addStockPackage('${item.stock_id}')">+1</button>
                         <span style="font-size:10px;color:var(--muted);">
                             (1 упак = ${item.package_volume} ${item.unit})
                         </span>
@@ -62,7 +81,7 @@ function renderInventory() {
                         
                         <label style="cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;">
                             <input type="checkbox" ${item.is_unlimited ? 'checked' : ''} 
-                                   onchange="updateStock('${item.stock_id}', '${item.ingredient_id}', ${item.stock_volume}, this.checked)">
+                                   onchange="toggleUnlimitedStock('${item.stock_id}', this.checked)">
                             Бесконечно
                         </label>
                     </div>
@@ -73,23 +92,51 @@ function renderInventory() {
     }
     
     c.innerHTML = html;
+    busyStockRows.forEach(stockId => setStockRowBusy(stockId, true));
+}
+
+async function addStockPackage(stockId) {
+    if (busyStockRows.has(stockId)) return;
+    setStockRowBusy(stockId, true);
+    try {
+        const result = await api('POST', `/api/inventory/${stockId}/add-package`);
+        const item = inventoryData.find(row => row.stock_id === stockId);
+        if (item) item.stock_volume = result.volume;
+        const input = document.getElementById('stock_' + stockId);
+        if (input) input.value = result.volume;
+        showToast(`Добавлено ${result.added_volume} ${result.unit}`);
+        await loadInventoryReportForDrinks();
+    } catch (error) {
+        showToast('Ошибка пополнения: ' + error.message, 'err');
+    } finally {
+        setStockRowBusy(stockId, false);
+    }
+}
+
+function toggleUnlimitedStock(stockId, isUnlimited) {
+    const item = inventoryData.find(row => row.stock_id === stockId);
+    if (item) updateStock(stockId, item.ingredient_id, item.stock_volume, isUnlimited);
 }
 
 async function updateStock(stockId, ingredientId, volume, isUnlimited) {
+    if (busyStockRows.has(stockId)) return;
+    setStockRowBusy(stockId, true);
     try {
-        await api('PUT', `/api/inventory/${stockId}`, {
+        const result = await api('PUT', `/api/inventory/${stockId}`, {
             ingredient_id: ingredientId,
             volume: isUnlimited ? 0 : volume,
             is_unlimited: isUnlimited
         });
-        // Обновляем данные локально без перезагрузки
-        const item = inventoryData.find(i => i.stock_id === stockId);
+        const item = inventoryData.find(row => row.stock_id === stockId);
         if (item) {
-            item.stock_volume = isUnlimited ? item.package_volume : volume;
-            item.is_unlimited = isUnlimited;
+            item.stock_volume = result.volume;
+            item.is_unlimited = result.is_unlimited;
         }
+        renderInventory();
     } catch (e) {
         showToast('Ошибка: ' + e.message, 'err');
+    } finally {
+        setStockRowBusy(stockId, false);
     }
 }
 

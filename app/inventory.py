@@ -1,4 +1,5 @@
 import uuid
+import math
 from datetime import datetime, timezone
 from psycopg.rows import dict_row
 from fastapi import APIRouter, HTTPException
@@ -64,6 +65,36 @@ def update_stock(stock_id: str, data: StockUpdate):
     conn.commit()
     conn.close()
     return result
+
+
+@router.post("/{stock_id}/add-package")
+def add_stock_package(stock_id: str):
+    """Add one ingredient package using its current configured volume."""
+    with get_db() as conn:
+        cur = conn.cursor(row_factory=dict_row)
+        cur.execute("""
+            SELECT s.is_unlimited, i.volume AS package_volume, i.unit
+            FROM ingredient_stock s
+            JOIN ingredients i ON i.id = s.ingredient_id
+            WHERE s.id = %s
+            FOR UPDATE OF s
+        """, (stock_id,))
+        stock = cur.fetchone()
+        if not stock:
+            raise HTTPException(404, "Запись не найдена")
+        if stock["is_unlimited"]:
+            raise HTTPException(409, "Для бесконечного остатка пополнение не требуется")
+        volume = stock["package_volume"]
+        if volume is None or not math.isfinite(float(volume)) or volume <= 0:
+            raise HTTPException(422, "Укажи положительный объём упаковки в ингредиентах")
+        cur.execute("""
+            UPDATE ingredient_stock
+            SET volume = COALESCE(volume, 0) + %s, updated_at = %s
+            WHERE id = %s
+            RETURNING *
+        """, (volume, datetime.now(timezone.utc).isoformat(), stock_id))
+        result = dict(cur.fetchone())
+    return {**result, "added_volume": volume, "unit": stock["unit"]}
 
 
 @router.get("/report")
@@ -177,6 +208,7 @@ def consume_ingredients_for_order(conn, drink_id: str, quantity: int = 1):
             SELECT id, volume, is_unlimited 
             FROM ingredient_stock 
             WHERE ingredient_id = %s
+            FOR UPDATE
         """, (ingredient_id,))
         stock = cur.fetchone()
         
@@ -218,6 +250,7 @@ def return_ingredients_for_order(conn, drink_id: str, quantity: int = 1):
             SELECT id, volume, is_unlimited 
             FROM ingredient_stock 
             WHERE ingredient_id = %s
+            FOR UPDATE
         """, (ingredient_id,))
         stock = cur.fetchone()
         
