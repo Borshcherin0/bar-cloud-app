@@ -44,7 +44,6 @@ function showTab(tab, updateHash = true) {
         // The menu still works when storage is blocked.
     }
 
-    if (name === 'santa') loadSanta();
     if (name === 'events') loadEvents();
     if (name === 'leaderboards') loadLeaderboards();
     if (name === 'menu') loadMenu();
